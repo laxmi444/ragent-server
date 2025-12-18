@@ -1,8 +1,7 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-import os
-from routes import users
+from routes import users, projects  # 👈 IMPORT PROJECTS ROUTER
 
 load_dotenv()
 
@@ -22,7 +21,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# 👇 REGISTER ROUTERS
 app.include_router(users.router)
+app.include_router(projects.router)  # 👈 THIS WAS MISSING
 
 # Health check endpoints
 @app.get("/")
@@ -35,8 +36,6 @@ async def health_check():
         "status": "healthy",
         "version": "1.0.0"
     }
-
-    
 
 if __name__ == "__main__":
     import uvicorn
