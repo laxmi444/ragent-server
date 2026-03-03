@@ -164,7 +164,7 @@ def check_input_guardrails(user_message: str) -> InputGuardrailCheck:
     - reason: If unsafe, explain why briefly
     """
 
-    mini_llm = openAI["mini_llm"]
+    mini_llm = groq["mini_llm"]
 
     # Use with_structured_output (OpenAI models support this)
     structured_llm = mini_llm.with_structured_output(InputGuardrailCheck)

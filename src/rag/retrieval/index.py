@@ -66,6 +66,11 @@ def retrieve_context(project_id, user_query):
 
 def vector_search(user_query, document_ids, project_settings):
     user_query_embedding = openAI["embeddings"].embed_documents([user_query])[0]
+    print(f"Embedding length: {len(user_query_embedding)}")
+    print(f"Document IDs: {document_ids}")
+    print(f"Threshold: {project_settings['similarity_threshold']}")
+    print(f"Chunks per search: {project_settings['chunks_per_search']}")
+    
     vector_search_result_chunks = supabase.rpc(
         "vector_search_document_chunks",
         {
@@ -75,6 +80,8 @@ def vector_search(user_query, document_ids, project_settings):
             "chunks_per_search": project_settings["chunks_per_search"],
         },
     ).execute()
+    
+    print(f"Results: {len(vector_search_result_chunks.data) if vector_search_result_chunks.data else 0}")
     return vector_search_result_chunks.data if vector_search_result_chunks.data else []
 
 

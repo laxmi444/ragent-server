@@ -1,38 +1,33 @@
 import os
 from dotenv import load_dotenv
 
+# Load .env variables
 load_dotenv()
 
-if not os.getenv("SUPABASE_API_URL") or not os.getenv("SUPABASE_SECRET_KEY"):
-    raise ValueError(
-        "SUPABASE_API_URL and SUPABASE_SECRET_KEY must be set in .env file"
-    )
+# ---------- REQUIRED ENV CHECKS ----------
 
-if not os.getenv("CLERK_SECRET_KEY") or not os.getenv("DOMAIN"):
-    raise ValueError("CLERK_SECRET_KEY and DOMAIN must be set in .env file")
+required_vars = [
+    "SUPABASE_API_URL",
+    "SUPABASE_SECRET_KEY",
+    "CLERK_SECRET_KEY",
+    "DOMAIN",
+    "S3_BUCKET_NAME",
+    "AWS_REGION",
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_ACCESS_KEY_ID",
+    "REDIS_URL",
+    "GROQ_API_KEY",
+    "SCRAPINGBEE_API_KEY",
+    "TAVILY_API_KEY",
+    "OPENAI_API_KEY",   # ✅ ADD THIS
+]
 
+missing = [var for var in required_vars if not os.getenv(var)]
 
-if (
-    not os.getenv("S3_BUCKET_NAME")
-    or not os.getenv("AWS_REGION")
-    or not os.getenv("AWS_SECRET_ACCESS_KEY")
-    or not os.getenv("AWS_ACCESS_KEY_ID")
-):
-    raise ValueError(
-        "S3_BUCKET_NAME, AWS_REGION, AWS_ACCESS_KEY_ID, and AWS_SECRET_ACCESS_KEY must be set in .env file"
-    )
+if missing:
+    raise ValueError(f"Missing environment variables: {', '.join(missing)}")
 
-if not os.getenv("REDIS_URL"):
-    raise ValueError("REDIS_URL must be set in .env file")
-
-if not os.getenv("OPENAI_API_KEY"):
-    raise ValueError("OPENAI_API_KEY must be set in .env file")
-
-if not os.getenv("SCRAPINGBEE_API_KEY"):
-    raise ValueError("SCRAPINGBEE_API_KEY must be set in .env file")
-
-if not os.getenv("TAVILY_API_KEY"):
-    raise ValueError("TAVILY_API_KEY must be set in .env file")
+# ---------- CONFIG DICTIONARY ----------
 
 appConfig = {
     "supabase_api_url": os.getenv("SUPABASE_API_URL"),
@@ -44,7 +39,8 @@ appConfig = {
     "aws_secret_access_key": os.getenv("AWS_SECRET_ACCESS_KEY"),
     "aws_access_key_id": os.getenv("AWS_ACCESS_KEY_ID"),
     "redis_url": os.getenv("REDIS_URL"),
-    "openai_api_key": os.getenv("OPENAI_API_KEY"),
+    "groq_api_key": os.getenv("GROQ_API_KEY"),
     "scrapingbee_api_key": os.getenv("SCRAPINGBEE_API_KEY"),
     "tavily_api_key": os.getenv("TAVILY_API_KEY"),
+    "openai_api_key": os.getenv("OPENAI_API_KEY"),  # ✅ ADD THIS
 }
